@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ahandessi Habib Wilfreed – Le Révolutionnaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── RESET & VARIABLES ─────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --navy:   #0B1628;
+      --navy2:  #122040;
+      --gold:   #C9A84C;
+      --gold2:  #E8CC7A;
+      --cream:  #F5F0E6;
+      --white:  #FFFFFF;
+      --text:   #1a1a2e;
+      --muted:  #8a8fa8;
+      --green:  #1B7B3A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ─── PRELOADER ─────────────────────────────────────── */
+    #preloader {
+      position: fixed; inset: 0;
+      background: var(--navy);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-emblem {
+      width: 100px; height: 100px;
+      border: 2px solid rgba(201,168,76,0.2);
+      border-radius: 50%;
+      position: relative;
+      animation: spin 3s linear infinite;
+    }
+    .loader-emblem::before {
+      content:'';
+      position:absolute; inset:6px;
+      border: 2px solid transparent;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1.5s linear infinite reverse;
+    }
+    .loader-emblem::after {
+      content:'HA';
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold);
+      animation: spin 3s linear infinite reverse;
+    }
+
+    .loader-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      font-weight: 600;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--cream);
+      overflow: hidden;
+    }
+    .loader-name span {
+      display: inline-block;
+      animation: dropIn .6s cubic-bezier(.175,.885,.32,1.275) both;
+    }
+    .loader-name span:nth-child(1){animation-delay:.1s}
+    .loader-name span:nth-child(2){animation-delay:.15s}
+    .loader-name span:nth-child(3){animation-delay:.2s}
+    .loader-name span:nth-child(4){animation-delay:.25s}
+    .loader-name span:nth-child(5){animation-delay:.3s}
+    .loader-name span:nth-child(6){animation-delay:.35s}
+    .loader-name span:nth-child(7){animation-delay:.4s}
+    .loader-name span:nth-child(8){animation-delay:.45s}
+    .loader-name span:nth-child(9){animation-delay:.5s}
+    .loader-name span:nth-child(10){animation-delay:.55s}
+    .loader-name span:nth-child(11){animation-delay:.6s}
+    .loader-name span:nth-child(12){animation-delay:.65s}
+
+    .loader-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: .2em;
+      opacity: 0;
+      animation: fadeUp .8s ease 1s both;
+    }
+
+    .loader-bar-wrap {
+      width: 200px; height: 2px;
+      background: rgba(201,168,76,.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      animation: loadBar 2.5s ease forwards;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes dropIn {
+      from { transform: translateY(-30px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    @keyframes loadBar {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1.2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s ease, backdrop-filter .4s ease;
+    }
+    nav.scrolled {
+      background: rgba(11,22,40,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--cream); font-weight: 400; font-style: italic; }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none;
+      position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content:''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hamburger {
+      display: none; cursor: pointer;
+      flex-direction: column; gap: 5px;
+    }
+    .hamburger span {
+      display: block; width: 28px; height: 2px;
+      background: var(--gold); transition: .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; right: -100%;
+      width: 75%; max-width: 320px; height: 100vh;
+      background: var(--navy2);
+      border-left: 1px solid rgba(201,168,76,.2);
+      z-index: 99;
+      flex-direction: column;
+      padding: 5rem 2.5rem 2.5rem;
+      gap: 2rem;
+      transition: right .4s cubic-bezier(.25,.46,.45,.94);
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,.1);
+      padding-bottom: 1rem;
+      transition: color .3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(201,168,76,.08) 0%, transparent 70%),
+                  linear-gradient(135deg, var(--navy) 0%, #0d2045 100%);
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(201,168,76,.025) 40px,
+          rgba(201,168,76,.025) 41px
+        );
+    }
+
+    .hero-left {
+      position: relative; z-index: 2;
+      padding: 8rem 5% 5rem 8%;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; letter-spacing: .4em; text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp .8s ease 2.8s both;
+    }
+    .hero-eyebrow::before {
+      content:''; display: block;
+      width: 2.5rem; height: 1px; background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: .95;
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+      color: var(--white);
+      margin-bottom: .5rem;
+      opacity: 0; animation: fadeUp .9s ease 3s both;
+    }
+    .hero-name em {
+      display: block;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .hero-title-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 2px;
+      padding: .4rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold);
+      margin: 1.5rem 0;
+      opacity: 0; animation: fadeUp .8s ease 3.2s both;
+    }
+
+    .hero-slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-style: italic;
+      color: rgba(245,240,230,.75);
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp .8s ease 3.4s both;
+    }
+
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      opacity: 0; animation: fadeUp .8s ease 3.6s both;
+    }
+
+    .btn-primary {
+      padding: .85rem 2rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .2em; text-transform: uppercase;
+      font-weight: 700;
+      border: none; border-radius: 2px;
+      cursor: pointer; text-decoration: none;
+      transition: background .3s, transform .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: .85rem 2rem;
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .2em; text-transform: uppercase;
+      font-weight: 600;
+      border: 1px solid rgba(245,240,230,.4);
+      border-radius: 2px;
+      cursor: pointer; text-decoration: none;
+      transition: border-color .3s, color .3s, transform .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      opacity: 0; animation: fadeUp .8s ease 3.8s both;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: .75rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: .25rem;
+    }
+
+    /* Hero right - photo */
+    .hero-right {
+      position: relative; z-index: 2;
+      height: 100vh;
+      display: flex; align-items: flex-end; justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%; height: 100%;
+      opacity: 0; animation: heroPhoto 1.2s ease 3s both;
+    }
+    @keyframes heroPhoto {
+      from { opacity: 0; transform: scale(1.05); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-photo {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      filter: grayscale(15%) contrast(1.05);
+    }
+
+    .hero-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--navy) 0%, rgba(11,22,40,0) 35%),
+                  linear-gradient(to top, var(--navy) 0%, transparent 40%);
+    }
+
+    .hero-scroll-indicator {
+      position: absolute; bottom: 2rem; left: 8%;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--muted);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+      opacity: 0; animation: fadeUp .8s ease 4.2s both;
+      cursor: pointer;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: .6; }
+      50% { transform: scaleY(1.3); opacity: 1; }
+    }
+
+    /* ─── SECTION WRAPPER ────────────────────────────────── */
+    section { position: relative; overflow: hidden; }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+    /* ─── ABOUT ─────────────────────────────────────────── */
+    #about {
+      background: var(--cream);
+      color: var(--text);
+      padding: 7rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-photo-stack {
+      position: relative;
+      height: 550px;
+    }
+    .about-photo-main {
+      position: absolute; left: 0; top: 0;
+      width: 80%; height: 90%;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 30px 80px rgba(11,22,40,.2);
+    }
+    .about-photo-accent {
+      position: absolute; right: 0; bottom: 0;
+      width: 55%; height: 55%;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 6px solid var(--cream);
+      box-shadow: 0 20px 50px rgba(11,22,40,.15);
+    }
+    .about-gold-bar {
+      position: absolute; top: -20px; right: 5%;
+      width: 4px; height: 120px;
+      background: var(--gold);
+    }
+
+    .about-content {}
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .45em; text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content:''; display: block;
+      width: 2rem; height: 1px; background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 800; text-transform: uppercase;
+      line-height: .95;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      text-transform: none;
+    }
+
+    .about-text {
+      font-size: 1rem; line-height: 1.8; color: #445;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-meta {
+      display: flex; flex-direction: column; gap: .6rem;
+      margin-top: 1.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(201,168,76,.25);
+    }
+    .meta-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .meta-icon { color: var(--gold); font-size: 1rem; flex-shrink: 0; margin-top: .1rem; }
+    .meta-text { font-size: .9rem; color: #556; }
+    .meta-text strong { color: var(--navy); font-weight: 600; }
+
+    /* ─── VALEURS ───────────────────────────────────────── */
+    #valeurs {
+      background: var(--navy2);
+      padding: 7rem 0;
+    }
+
+    .valeurs-header { text-align: center; margin-bottom: 4rem; }
+    .valeurs-header .section-label { justify-content: center; }
+    .valeurs-header .section-label::before { display: none; }
+    .valeurs-header .section-title { color: var(--white); }
+
+    .valeurs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .valeur-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(201,168,76,.12);
+      border-radius: 3px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .valeur-card:hover {
+      border-color: rgba(201,168,76,.4);
+      transform: translateY(-6px);
+    }
+    .valeur-card::before {
+      content:'';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height .4s ease;
+    }
+    .valeur-card:hover::before { height: 100%; }
+
+    .valeur-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4rem; font-weight: 800;
+      color: rgba(201,168,76,.1);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .valeur-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+    }
+    .valeur-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--white);
+      margin-bottom: .8rem;
+    }
+    .valeur-text {
+      font-size: .9rem; line-height: 1.7;
+      color: rgba(245,240,230,.6);
+    }
+
+    /* ─── PARCOURS TIMELINE ─────────────────────────────── */
+    #parcours {
+      background: var(--cream);
+      color: var(--text);
+      padding: 7rem 0;
+    }
+
+    .parcours-header { margin-bottom: 4rem; }
+
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+    .timeline::before {
+      content:'';
+      position: absolute; left: 6px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,.1));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(201,168,76,.1);
+    }
+    .timeline-item:last-child {
+      border-bottom: none; margin-bottom: 0;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -2.7rem; top: .25rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .timeline-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em;
+      color: var(--navy);
+      margin-bottom: .6rem;
+    }
+    .timeline-text {
+      font-size: .95rem; line-height: 1.7;
+      color: #556;
+    }
+
+    /* ─── ACTIONS SOCIALES ──────────────────────────────── */
+    #actions {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      padding: 7rem 0;
+    }
+
+    .actions-header { text-align: center; margin-bottom: 4rem; }
+    .actions-header .section-title { color: var(--white); }
+    .actions-header .section-label { justify-content: center; }
+    .actions-header .section-label::before { display: none; }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .action-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(201,168,76,.1);
+      border-radius: 3px;
+      padding: 2rem;
+      transition: background .3s, border-color .3s;
+    }
+    .action-card:hover {
+      background: rgba(201,168,76,.07);
+      border-color: rgba(201,168,76,.3);
+    }
+    .action-icon-wrap {
+      width: 56px; height: 56px;
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .action-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .06em;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+    .action-text {
+      font-size: .9rem; line-height: 1.65;
+      color: rgba(245,240,230,.6);
+    }
+
+    /* ─── GALERIE ────────────────────────────────────────── */
+    #galerie {
+      background: var(--navy);
+      padding: 7rem 0;
+    }
+
+    .galerie-header { text-align: center; margin-bottom: 3rem; }
+    .galerie-header .section-title { color: var(--white); }
+    .galerie-header .section-label { justify-content: center; }
+    .galerie-header .section-label::before { display: none; }
+
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 12px;
+    }
+
+    .galerie-item {
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .galerie-item:first-child {
+      grid-row: span 2;
+    }
+    .galerie-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease, filter .4s ease;
+      filter: grayscale(10%);
+    }
+    .galerie-item:hover img {
+      transform: scale(1.07);
+      filter: grayscale(0%);
+    }
+    .galerie-item::after {
+      content:'';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,22,40,.6), transparent 60%);
+      opacity: 0; transition: opacity .4s;
+    }
+    .galerie-item:hover::after { opacity: 1; }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,.95);
+      align-items: center; justify-content: center;
+      flex-direction: column;
+    }
+    #lightbox.active { display: flex; }
+    #lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      object-fit: contain;
+      border: 1px solid rgba(201,168,76,.2);
+    }
+    #lightbox-close {
+      position: absolute; top: 2rem; right: 2rem;
+      color: var(--gold); font-size: 2rem; cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ─── CTA FINAL ─────────────────────────────────────── */
+    #contact {
+      background: var(--cream);
+      color: var(--text);
+      padding: 7rem 0;
+      text-align: center;
+    }
+
+    .contact-inner { max-width: 700px; margin: 0 auto; padding: 0 5%; }
+
+    .contact-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .contact-quote::before {
+      content:'"';
+      font-size: 8rem; line-height: .4;
+      color: rgba(201,168,76,.15);
+      font-style: normal;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      display: flex; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .social-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .75rem 1.5rem;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .15em; text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+    }
+    .social-btn:hover { background: var(--navy2); transform: translateY(-2px); }
+    .social-btn.gold { background: var(--gold); color: var(--navy); }
+    .social-btn.gold:hover { background: var(--gold2); }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: #060e1a;
+      padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(201,168,76,.1);
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .footer-text {
+      font-size: .8rem; color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .15s; }
+    .reveal-delay-2 { transition-delay: .3s; }
+    .reveal-delay-3 { transition-delay: .45s; }
+    .reveal-delay-4 { transition-delay: .6s; }
+    .reveal-delay-5 { transition-delay: .75s; }
+    .reveal-delay-6 { transition-delay: .9s; }
+
+    /* ─── SEPARATEUR ─────────────────────────────────────── */
+    .gold-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin: 1.5rem 0;
+    }
+    .gold-divider::before, .gold-divider::after {
+      content:''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,.4));
+    }
+    .gold-divider::after {
+      background: linear-gradient(to left, transparent, rgba(201,168,76,.4));
+    }
+    .gold-divider-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 960px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 7rem 5% 3rem; }
+      .hero-right {
+        height: 55vw; min-height: 300px;
+        grid-row: 1;
+        position: absolute; right: 0; top: 0;
+        width: 55%; height: 100%;
+        pointer-events: none;
+      }
+      .hero-photo-overlay {
+        background: linear-gradient(to right, var(--navy) 15%, rgba(11,22,40,.3) 100%);
+      }
+      .hero-stats { gap: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo-stack { height: 320px; }
+      .valeurs-grid { grid-template-columns: 1fr 1fr; }
+      .actions-grid { grid-template-columns: 1fr; }
+      .galerie-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .galerie-item:first-child { grid-row: span 1; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+
+      .hero-right { width: 100%; opacity: .25; }
+      .hero-left { padding: 6rem 5% 3rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1.2rem; }
+
+      .valeurs-grid { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; }
+
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ PRELOADER ══ -->
+<div id="preloader">
+  <div class="loader-emblem"></div>
+  <div class="loader-name">
+    <span>A</span><span>H</span><span>A</span><span>N</span><span>D</span><span>E</span><span>S</span><span>S</span><span>I</span>
+  </div>
+  <div class="loader-tagline">Le Révolutionnaire</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Habib <span>Ahandessi</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#valeurs">Vision</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#actions">Actions</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">À Propos</a>
+  <a href="#valeurs" class="mob-link">Vision</a>
+  <a href="#parcours" class="mob-link">Parcours</a>
+  <a href="#actions" class="mob-link">Actions</a>
+  <a href="#galerie" class="mob-link">Galerie</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-pattern"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Homme Politique · Bénin</div>
+
+    <h1 class="hero-name">
+      Ahandessi<br>
+      Habib<br>
+      <em>Wilfreed</em>
+    </h1>
+
+    <div class="hero-title-badge">
+      ✦ &nbsp; Le Révolutionnaire &nbsp; ✦
+    </div>
+
+    <p class="hero-slogan">
+      « Engagé au service du peuple et de l'intérêt général.<br>
+      Pour une société juste, forte et solidaire. »
+    </p>
+
+    <div class="hero-cta">
+      <a href="#parcours" class="btn-primary">Découvrir son parcours</a>
+      <a href="#contact" class="btn-outline">Entrer en contact</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">126K</div>
+        <div class="stat-label">Abonnés Facebook</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">511</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Recommandé</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img src="pha.jpg" alt="Habib Wilfreed Ahandessi" class="hero-photo"/>
+      <div class="hero-photo-overlay"></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-line"></div>
+    Défiler
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-photo-stack reveal">
+        <img src="phb.jpg" alt="Habib Ahandessi" class="about-photo-main"/>
+        <img src="phc.jpg" alt="Habib Ahandessi" class="about-photo-accent"/>
+        <div class="about-gold-bar"></div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-label reveal">À Propos</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Une voix<br>
+          <em>du peuple,<br>pour le peuple</em>
+        </h2>
+
+        <p class="about-text reveal reveal-delay-2">
+          Né le <strong>27 mars 1991 à Ouidah</strong>, Habib Wilfreed Ahandessi — surnommé 
+          <strong>« Le Révolutionnaire »</strong> — est une figure incontournable du paysage 
+          politique et social béninois. Aujourd'hui établi en France, il incarne une génération 
+          de leaders qui allient ancrage populaire, engagement numérique et vision citoyenne.
+        </p>
+
+        <p class="about-text reveal reveal-delay-2">
+          Influenceur web, TikTokeur et homme politique, il touche des centaines de milliers 
+          de Béninois par ses prises de position courageuses, ses actions solidaires concrètes 
+          et sa présence constante sur la scène publique sous le pseudonyme <strong>@legeneralrevo</strong>.
+        </p>
+
+        <div class="about-meta reveal reveal-delay-3">
+          <div class="meta-item">
+            <span class="meta-icon">📍</span>
+            <div class="meta-text"><strong>Né à Ouidah</strong>, Bénin — Résident en France</div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">🎓</span>
+            <div class="meta-text"><strong>Université d'Abomey-Calavi</strong> — Ancien leader syndical étudiant</div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">🏛️</span>
+            <div class="meta-text"><strong>Homme politique</strong> — Président d'honneur de l'ONG « La Voix des Étudiants »</div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">📱</span>
+            <div class="meta-text"><strong>@legeneralrevo</strong> sur TikTok & réseaux sociaux</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALEURS ══ -->
+<section id="valeurs">
+  <div class="section-inner">
+    <div class="valeurs-header">
+      <div class="section-label reveal">Sa Vision</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Les piliers<br>
+        <em style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-style:italic;">
+          de son engagement
+        </em>
+      </h2>
+    </div>
+
+    <div class="valeurs-grid">
+      <div class="valeur-card reveal">
+        <div class="valeur-num">01</div>
+        <div class="valeur-icon">⚖️</div>
+        <div class="valeur-title">Justice Sociale</div>
+        <div class="valeur-text">
+          Défendre les droits de chaque citoyen, lutter contre les inégalités 
+          et garantir un traitement équitable pour tous, sans exception.
+        </div>
+      </div>
+      <div class="valeur-card reveal reveal-delay-1">
+        <div class="valeur-num">02</div>
+        <div class="valeur-icon">🤝</div>
+        <div class="valeur-title">Solidarité</div>
+        <div class="valeur-text">
+          Mobiliser la communauté pour soutenir les plus vulnérables à travers 
+          des actions concrètes : opérations médicales, programmes d'aide, collectes de fonds.
+        </div>
+      </div>
+      <div class="valeur-card reveal reveal-delay-2">
+        <div class="valeur-num">03</div>
+        <div class="valeur-icon">💪</div>
+        <div class="valeur-title">Courage</div>
+        <div class="valeur-text">
+          Assumer ses positions, même face à l'adversité. Une vie de militantisme 
+          forgée dans les luttes universitaires et les combats civiques.
+        </div>
+      </div>
+      <div class="valeur-card reveal reveal-delay-3">
+        <div class="valeur-num">04</div>
+        <div class="valeur-icon">🌍</div>
+        <div class="valeur-title">Unité</div>
+        <div class="valeur-text">
+          Rassembler au-delà des clivages politiques. Appeler l'opposition à 
+          l'union pour un Bénin fort, uni et prospère.
+        </div>
+      </div>
+      <div class="valeur-card reveal reveal-delay-4">
+        <div class="valeur-num">05</div>
+        <div class="valeur-icon">📣</div>
+        <div class="valeur-title">Liberté d'Expression</div>
+        <div class="valeur-text">
+          Utiliser chaque plateforme numérique pour amplifier les voix silencieuses 
+          et informer le peuple de ses droits et de son pouvoir.
+        </div>
+      </div>
+      <div class="valeur-card reveal reveal-delay-5">
+        <div class="valeur-num">06</div>
+        <div class="valeur-icon">🚀</div>
+        <div class="valeur-title">Jeunesse & Avenir</div>
+        <div class="valeur-text">
+          Créer des opportunités concrètes pour la jeunesse béninoise comme 
+          le programme « Permis Étudiant Plus » — des actes, pas des promesses.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARCOURS ══ -->
+<section id="parcours">
+  <div class="section-inner">
+    <div class="parcours-header">
+      <div class="section-label reveal">Son Parcours</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Une vie de<br>
+        <em>combat &amp; d'engagement</em>
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start;" class="parcours-wrap">
+      <div>
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">1991</div>
+            <div class="timeline-title">Naissance à Ouidah</div>
+            <div class="timeline-text">
+              Naissance le 27 mars à Ouidah, ville historique du Bénin, 
+              berceau de sa conscience citoyenne et de son identité profonde.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2010 – 2017</div>
+            <div class="timeline-title">Leadership Étudiant à l'UAC</div>
+            <div class="timeline-text">
+              Président d'honneur de l'ONG « La Voix des Étudiants » à 
+              l'Université d'Abomey-Calavi. Acteur majeur du syndicalisme 
+              étudiant, au service de la jeunesse béninoise.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2017 & 2021</div>
+            <div class="timeline-title">Interdictions de Campus</div>
+            <div class="timeline-text">
+              Deux interdictions d'accès aux campus universitaires — 
+              signe d'un engagement qui dérange et qui marque son ancrage 
+              dans la lutte pour les droits des étudiants.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2020</div>
+            <div class="timeline-title">Arrestation Post-Électorale</div>
+            <div class="timeline-text">
+              Arrêté lors des violences post-électorales, confirmant sa 
+              position de figure contestée mais incontournable du paysage 
+              politique béninois.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2022 – 2024</div>
+            <div class="timeline-title">Exil en France & Activisme Digital</div>
+            <div class="timeline-text">
+              Installé en France, il poursuit son activisme via TikTok et 
+              Facebook, touchant des centaines de milliers d'abonnés. 
+              Il récolte 700 000 FCFA lors d'un live pour aider un humoriste.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-title">Nouvelle Étape Politique</div>
+            <div class="timeline-text">
+              Soutien à Romuald Wadagni pour la présidentielle 2026, 
+              tout en appelant à l'unité de l'opposition autour d'un 
+              candidat commun pour un Bénin meilleur.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACTIONS ══ -->
+<section id="actions">
+  <div class="section-inner">
+    <div class="actions-header">
+      <div class="section-label reveal">Actions Concrètes</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Des actes,<br>
+        <span style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:inherit;">
+          pas des promesses
+        </span>
+      </h2>
+    </div>
+
+    <div class="actions-grid">
+      <div class="action-card reveal">
+        <div class="action-icon-wrap">🏥</div>
+        <div>
+          <div class="action-title">Financement Médical</div>
+          <div class="action-text">
+            Mobilisation de fonds pour des opérations chirurgicales de 
+            citoyens béninois dans le besoin. La solidarité au-delà des discours.
+          </div>
+        </div>
+      </div>
+      <div class="action-card reveal reveal-delay-1">
+        <div class="action-icon-wrap">🎓</div>
+        <div>
+          <div class="action-title">Permis Étudiant Plus</div>
+          <div class="action-text">
+            Programme d'aide à l'obtention du permis de conduire pour les 
+            étudiants, ouvrant de nouvelles perspectives d'emploi et de mobilité.
+          </div>
+        </div>
+      </div>
+      <div class="action-card reveal reveal-delay-2">
+        <div class="action-icon-wrap">📱</div>
+        <div>
+          <div class="action-title">Live Caritatif TikTok</div>
+          <div class="action-text">
+            Collecte de 700 000 FCFA lors d'un live en juin 2025 au profit 
+            d'un humoriste victime d'un AVC — l'influence numérique au service du bien.
+          </div>
+        </div>
+      </div>
+      <div class="action-card reveal reveal-delay-3">
+        <div class="action-icon-wrap">🗣️</div>
+        <div>
+          <div class="action-title">Voix des Étudiants</div>
+          <div class="action-text">
+            Fondateur de l'ONG qui a défendu les droits de milliers d'étudiants 
+            à l'UAC, leur donnant une tribune et une représentation réelle.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERIE ══ -->
+<section id="galerie">
+  <div class="section-inner">
+    <div class="galerie-header">
+      <div class="section-label reveal">Galerie</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Le Révolutionnaire<br>
+        <span style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:inherit;">
+          en images
+        </span>
+      </h2>
+    </div>
+
+    <div class="galerie-grid reveal">
+      <div class="galerie-item" onclick="openLightbox('pha.jpg')">
+        <img src="pha.jpg" alt="Habib Ahandessi"/>
+      </div>
+      <div class="galerie-item" onclick="openLightbox('phb.jpg')">
+        <img src="phb.jpg" alt="Habib Ahandessi"/>
+      </div>
+      <div class="galerie-item" onclick="openLightbox('phc.jpg')">
+        <img src="phc.jpg" alt="Habib Ahandessi"/>
+      </div>
+      <div class="galerie-item" onclick="openLightbox('phd.jpg')">
+        <img src="phd.jpg" alt="Habib Ahandessi"/>
+      </div>
+      <div class="galerie-item" onclick="openLightbox('phe.jpg')">
+        <img src="phe.jpg" alt="Habib Ahandessi"/>
+      </div>
+      <div class="galerie-item" onclick="openLightbox('phf.jpg')">
+        <img src="phf.jpg" alt="Habib Ahandessi"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <span id="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightbox-img" src="" alt=""/>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal" style="justify-content:center;">
+      <span style="width:2rem;height:1px;background:var(--gold);display:inline-block;"></span>
+      Rejoignez le Mouvement
+    </div>
+
+    <p class="contact-quote reveal reveal-delay-1">
+      Engagé au service du peuple et de l'intérêt général.<br>
+      Pour une société juste, forte et solidaire.
+    </p>
+
+    <div class="gold-divider reveal reveal-delay-2">
+      <div class="gold-divider-diamond"></div>
+    </div>
+
+    <p style="color:#556; font-size:.95rem; line-height:1.7; margin-bottom:1rem;" class="reveal reveal-delay-2">
+      Suivez Habib Wilfreed Ahandessi sur les réseaux sociaux pour 
+      rester informé de ses actions, positions et engagements au service 
+      du peuple béninois.
+    </p>
+
+    <div class="social-links reveal reveal-delay-3">
+      <a href="https://www.facebook.com/profile.php?id=61586851023675" target="_blank" class="social-btn gold">
+        📘 &nbsp; Facebook
+      </a>
+      <a href="https://tiktok.com/@habib.ahandessi1" target="_blank" class="social-btn">
+        🎵 &nbsp; TikTok @legeneralrevo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Habib Ahandessi</div>
+  <div class="footer-text">© 2026 · Ahandessi Habib Wilfreed · Le Révolutionnaire · Bénin</div>
+  <div class="footer-text" style="color:rgba(201,168,76,.5);">Pour une société juste, forte et solidaire</div>
+</footer>
+
+<script>
+  /* ── Preloader ── */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+    }, 2600);
+  });
+
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── Hamburger ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  /* ── Lightbox ── */
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  /* ── Parallax hero subtle ── */
+  const heroPhoto = document.querySelector('.hero-photo-wrap');
+  window.addEventListener('scroll', () => {
+    if (heroPhoto) {
+      heroPhoto.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+    }
+  });
+</script>
+</body>
+</html>
